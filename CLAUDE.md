@@ -1,0 +1,10 @@
+# Linktree y QR de rótulos (repositorio qr)
+
+Página pública de enlaces de MH Finance Costa Rica en https://mhfinancecr.github.io/qr/ (GitHub Pages). **Todo lo que está aquí es público.**
+
+- `index.html`: Linktree (WhatsApp, Facebook, Instagram, correo y, de último, «Propiedades disponibles»).
+- QR de rótulos: cada rótulo físico abre `?r=NÚMERO`. La página busca en `mh-fichas/rotulos.json` a qué ficha apunta ese rótulo y muestra primero esa propiedad (foto, precio, «Agendar visita», «Ver ficha»).
+- Si la ficha está retirada desde MH Portadas (`<meta name="mh-estado">`) o tiene etiqueta VENDIDO/ALQUILADO, la tarjeta de la propiedad **no** se muestra; solo quedan los enlaces.
+- En los rótulos solo se muestran Facebook e Instagram (no TikTok ni LinkedIn). El catálogo va de último a propósito.
+- Probar en navegador antes de publicar; publicar en `main` con un mensaje claro en español.
+- El usuario escribe en español de Costa Rica (voseo) y no es programador: explicar en palabras simples.
