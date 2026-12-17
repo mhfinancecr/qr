@@ -91,8 +91,8 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 20px 32px
     var meta=function(p){var m=doc.querySelector('meta[property="'+p+'"]');return m?m.getAttribute('content'):'';};
     var parts=(meta('og:title')||doc.title||'').split(' · '), dp=(meta('og:description')||'').split(' · ');
     var tags=[].map.call(doc.querySelectorAll('.tag'),function(x){return x.textContent.trim();});
-    var img=''; var hm=o.t.match(/background-image:url\('([^'"()]+\.jpe?g)'\)/i); if(hm&&!/^og-|^(data|https?):/i.test(hm[1])) img=BASE+o.slug+'/'+hm[1]; /* foto principal de la ficha (sin marca) */
-    if(!img) [].some.call(doc.querySelectorAll('img[src]'),function(i){var s=i.getAttribute('src'); if(/\.jpe?g$/i.test(s)&&!/^og-/.test(s)&&!/^(data|https?):/.test(s)){img=BASE+o.slug+'/'+s;return true;}return false;});
+    var tm=doc.querySelector('meta[name="mh-thumb"]'), tv=tm?tm.getAttribute('content'):''; var img=(tv&&/^[\w.-]+$/.test(tv))?BASE+o.slug+'/'+tv:''; var hm=o.t.match(/background-image:url\('([^'"()]+\.(?:jpe?g|webp))'\)/i); if(!img&&hm&&!/^og-|^(data|https?):/i.test(hm[1])) img=BASE+o.slug+'/'+hm[1]; /* foto principal de la ficha (sin marca) */
+    if(!img) [].some.call(doc.querySelectorAll('img[src]'),function(i){var s=i.getAttribute('src'); if(/\.(jpe?g|webp)$/i.test(s)&&!/^og-/.test(s)&&!/^(data|https?):/.test(s)){img=BASE+o.slug+'/'+s;return true;}return false;});
     if(!img) img=meta('og:image');
     var name=parts[0]||'Propiedad', url=BASE+o.slug+'/';
     var wa='https://wa.me/50660401917?text='+encodeURIComponent('Hola, vi el rótulo de la propiedad «'+name+'» y quiero agendar una visita.');
