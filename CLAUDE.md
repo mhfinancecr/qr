@@ -9,3 +9,4 @@ Página pública de enlaces de MH Finance Costa Rica en https://mhfinancecr.gith
 - En los rótulos solo se muestran Facebook e Instagram (no TikTok ni LinkedIn). El catálogo va de último a propósito.
 - Probar en navegador antes de publicar; publicar en `main` con un mensaje claro en español.
 - El usuario escribe en español de Costa Rica (voseo) y no es programador: explicar en palabras simples.
+- Rótulos de **alquiler** (desde 17 dic 2026): «Solicitar visita» abre la ficha con `#visita` (la ficha abre sola el formulario del perfil, MH Portadas 2.4.5) + «Ver ficha» + «Solo información por WhatsApp» (mensaje libre). Venta sigue con «Agendar visita» directo a WhatsApp.

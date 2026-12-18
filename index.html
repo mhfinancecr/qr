@@ -45,7 +45,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 20px 32px
 .prop .pr{margin:0;font-size:20px;font-weight:700;color:var(--navy)}.prop .sp{margin:4px 0 14px;color:var(--muted);font-size:14px}
 .prop .bt{display:flex;gap:10px}.prop .bt a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 8px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none}
 .prop .b1{background:var(--navy);color:#fff}.prop .b2{border:1.5px solid var(--navy);color:var(--navy)}
-.prop .bt a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.prop .nt{margin:8px 0 10px;font-size:12.5px;color:var(--muted);text-align:center}.prop .bt a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -90,18 +90,23 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 20px 32px
     if(tg0.slice(1).some(function(x){return /vendid|alquilad/i.test(x);})) return;
     var meta=function(p){var m=doc.querySelector('meta[property="'+p+'"]');return m?m.getAttribute('content'):'';};
     var parts=(meta('og:title')||doc.title||'').split(' · '), dp=(meta('og:description')||'').split(' · ');
-    try{ var J=JSON.parse((doc.getElementById('mh-data')||{}).textContent||'null'); if(J&&J.titulo) parts=[J.titulo].concat(J.zona?[J.zona]:[]); }catch(e){} // fichas nuevas (desde 2.4): datos exactos de #mh-data
+    var J=null; try{ J=JSON.parse((doc.getElementById('mh-data')||{}).textContent||'null'); if(J&&J.titulo) parts=[J.titulo].concat(J.zona?[J.zona]:[]); }catch(e){} // fichas nuevas (desde 2.4): datos exactos de #mh-data
     var tags=[].map.call(doc.querySelectorAll('.t-op,.t-et,.tag'),function(x){return x.textContent.trim();});
     var tm=doc.querySelector('meta[name="mh-thumb"]'), tv=tm?tm.getAttribute('content'):''; var img=(tv&&/^(\.\.\/[\w.-]+\/)?[\w.-]+$/.test(tv))?BASE+o.slug+'/'+tv:''; var hm=o.t.match(/background-image:url\('([^'"()]+\.(?:jpe?g|webp))'\)/i); if(!img&&hm&&!/^og-|^(data|https?):/i.test(hm[1])) img=BASE+o.slug+'/'+hm[1]; /* foto principal de la ficha (sin marca) */
     if(!img) [].some.call(doc.querySelectorAll('img[src]'),function(i){var s=i.getAttribute('src'); if(/\.(jpe?g|webp)$/i.test(s)&&!/^og-/.test(s)&&!/^(data|https?):/.test(s)){img=BASE+o.slug+'/'+s;return true;}return false;});
     if(!img) img=meta('og:image');
     var name=parts[0]||'Propiedad', url=BASE+o.slug+'/';
+    var alq=(J&&J.op==='alquiler')||tags.some(function(x){return /alquiler/i.test(x);});
+    var waInfo='https://wa.me/50660401917?text='+encodeURIComponent('Hola, vi el rótulo de la propiedad «'+name+'» y quiero más información.');
     var wa='https://wa.me/50660401917?text='+encodeURIComponent('Hola, vi el rótulo de la propiedad «'+name+'» y quiero agendar una visita.');
     document.getElementById('prop-card').innerHTML='<div class="prop"><div class="ph">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+'">':'')
       +'<div class="tg">'+tags.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div></div>'
       +'<div class="bd"><h3>'+esc(name)+'</h3>'+(parts.length>1?'<p class="lc">'+esc(parts.slice(1).join(' · '))+'</p>':'')
       +'<p class="pr">'+esc(dp[0]||'')+'</p>'+(dp.length>1?'<p class="sp">'+esc(dp.slice(1).join(' · '))+'</p>':'')
-      +'<div class="bt"><a class="b1" href="'+esc(wa)+'">Agendar visita</a><a class="b2" href="'+esc(url)+'">Ver ficha</a></div></div></div>';
+      +(alq?'<div class="bt"><a class="b1" href="'+esc(url)+'#visita">Solicitar visita</a><a class="b2" href="'+esc(url)+'">Ver ficha</a></div>'
+        +'<p class="nt">Para solicitar visita se completa un perfil corto (1 minuto).</p>'
+        +'<div class="bt"><a class="b2" href="'+esc(waInfo)+'">Solo información por WhatsApp</a></div>'
+        :'<div class="bt"><a class="b1" href="'+esc(wa)+'">Agendar visita</a><a class="b2" href="'+esc(url)+'">Ver ficha</a></div>')+'</div></div>';
     document.getElementById('prop').hidden=false;
   }).catch(function(){});
 })();
