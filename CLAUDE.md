@@ -10,3 +10,5 @@ Página pública de enlaces de MH Finance Costa Rica en https://mhfinancecr.gith
 - Probar en navegador antes de publicar; publicar en `main` con un mensaje claro en español.
 - El usuario escribe en español de Costa Rica (voseo) y no es programador: explicar en palabras simples.
 - Rótulos de **alquiler** (desde 17 dic 2026): «Solicitar visita» abre la ficha con `#visita` (la ficha abre sola el formulario del perfil, MH Portadas 2.4.5) + «Ver ficha» + «Solo información por WhatsApp» (mensaje libre). Venta sigue con «Agendar visita» directo a WhatsApp.
+- **Diseño (desde 24 dic 2026):** mismo estilo de www.mhfinancecr.com (Plus Jakarta Sans, azul #1D1F3F, rojo #B3132E, coral #FF5A6B, fondo #F8F5F1; foto `fondo-900/1920.webp` en el encabezado). Sin dorado ni el rojo viejo. Con `?r=` el encabezado se acorta y la tarjeta de la propiedad sale de primero, con el diseño de las tarjetas de la página (características desde `#mh-data`).
+- Imagen para compartir: `og-linktree-2.jpg` (1200×630, menos de 300 KB). Si se cambia, usar un **nombre nuevo**: WhatsApp guarda la anterior.
