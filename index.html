@@ -49,24 +49,9 @@ main{position:relative;width:100%;max-width:500px;margin:-60px auto 0;padding:0 
 footer{padding:20px;text-align:center;font-size:13.5px;color:#C9CADB;background:#1A1A1F}
 footer a{font-weight:700;color:#fff}
 @media(max-width:350px){.cta{font-size:16px}.list a{font-size:15px;padding:11px 14px}.list .ico{width:38px;height:38px}}
-/* Con ?r= (rótulo): encabezado corto para que la propiedad salga de primero */
-.rot header{padding:calc(20px + env(safe-area-inset-top)) 24px 84px}.rot h1,.rot header p{display:none}.rot header svg{width:64px;height:69px}
-#prop{margin-bottom:26px}#prop[hidden]{display:none}
-.prop{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(29,31,63,.16)}
-.ph{position:relative;aspect-ratio:4/4.3;color:#fff;background:var(--navy)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,31,63,.12) 30%,rgba(29,31,63,.62) 62%,rgba(29,31,63,.95))}
-.tg{position:absolute;z-index:1;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px}
-.tg span{padding:7px 13px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:700}.tg span+span{background:#fff;color:var(--red)}
-.bd{position:absolute;z-index:1;left:18px;right:18px;bottom:16px}
-.pr{margin:0;font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.bd h2{margin:5px 0 0;font-size:18px;font-weight:700;line-height:1.25}
-.lc{display:flex;gap:6px;margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.86)}.lc svg{flex:none;color:var(--coral);margin-top:1px}
-.sp{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);font-size:14.5px;font-weight:700}.sp span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.ac{padding:16px}
-.bt{display:flex;gap:10px}.bt a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 10px;border-radius:12px;font-size:15.5px;font-weight:700}
-.b1{background:var(--red);color:#fff}.b1:hover{background:#9A1027}.b2{border:1px solid #D9D3C9;background:#fff}.b2:hover{border-color:var(--navy)}
-.nt{text-wrap:balance;margin:10px 0;font-size:13.5px;color:var(--muted);text-align:center}
+/* Con ?r= (rótulo): aviso corto mientras se abre la ficha */
+#abre{display:none;margin:0;padding:34px 20px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center;font-size:18px;font-weight:700}
+.rot #abre{display:block}.rot main>:not(#abre),.rot h1,.rot header p{display:none}
 </style>
 </head>
 <body>
@@ -77,7 +62,7 @@ footer a{font-weight:700;color:#fff}
 </header>
 <main>
 <!-- PARA CAMBIAR UN ENLACE: edite solo lo que está entre comillas después de href= -->
-<section id="prop" hidden aria-label="Esta propiedad"><div id="prop-card"></div></section>
+<p id="abre" role="status">Abriendo la propiedad…</p>
 <a class="cta" id="cta-wa" href="https://wa.me/50660401917?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20propiedades."><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c-.5.2-.9.9-.8 1.7.3 2.6 2.900 5.200 5.500 5.700.9.1 1.700-.3 1.900-.9l.2-.9-2-1-.8.9c-1.300-.5-2.300-1.500-2.800-2.800l.9-.8-.9-2z" fill="currentColor" stroke="none"/></svg></span><span>Escríbame por WhatsApp<small>6040-1917</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <nav class="list" aria-label="Redes, correo y catálogo">
 <a href="https://www.facebook.com/mhfinancecr"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.700 21v-7.600h2.700l.4-3.100h-3.100V8.400c0-.9.3-1.500 1.600-1.500h1.600V4.100c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.200H7.800v3.100h2.700V21z"/></svg></span>Facebook<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -96,7 +81,10 @@ footer a{font-weight:700;color:#fff}
   // vino por el QR de un rótulo: el mensaje menciona el rótulo
   var cw=document.getElementById('cta-wa'); if(cw) cw.href='https://wa.me/50660401917?text='+encodeURIComponent('Hola, vi el rótulo de MH Finance y quiero más información.');
   var BASE='https://www.mhfinancecr.com/'; // catálogo y fichas en el dominio propio (antes mhfinancecr.github.io/mh-fichas/, que redirige solo)
-  function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  // mientras busca la propiedad; si el rótulo está libre o la propiedad ya no está disponible, quedan los enlaces de siempre
+  var listo=false, H=document.documentElement; H.classList.add('rot');
+  function fin(){ if(!listo) H.classList.remove('rot'); }
+  setTimeout(fin,7000); window.addEventListener('pageshow',function(e){ if(e.persisted){ listo=false; fin(); } });
   function slugOf(v){ v=String(v||'').trim(); if(!v) return ''; var m=v.match(/mh-fichas\/([^\/?#]+)/)||v.match(/mhfinancecr\.com\/([^\/?#]+)/); return m?m[1]:v.replace(/^\/+|\/+$/g,''); }
   fetch(BASE+'rotulos.json?'+Date.now(),{cache:'no-store'}).then(function(x){ if(!x.ok) throw 0; return x.json(); }).then(function(map){
     var slug=slugOf(map[r]||map[String(parseInt(r,10))]||map['R-'+('0'+r).slice(-2)]);
@@ -109,32 +97,10 @@ footer a{font-weight:700;color:#fff}
     if(doc.querySelector('meta[name="mh-estado"]')) return;
     var tg0=[].map.call(doc.querySelectorAll('.t-op,.t-et,.tag'),function(x){return x.textContent.trim();});
     if(tg0.slice(1).some(function(x){return /vendid|alquilad/i.test(x);})) return;
-    var meta=function(p){var m=doc.querySelector('meta[property="'+p+'"]');return m?m.getAttribute('content'):'';};
-    var parts=(meta('og:title')||doc.title||'').split(' · '), dp=(meta('og:description')||'').split(' · ');
-    var J=null; try{ J=JSON.parse((doc.getElementById('mh-data')||{}).textContent||'null'); if(J&&J.titulo) parts=[J.titulo].concat(J.zona?[J.zona]:[]); }catch(e){} // fichas nuevas (desde 2.4): datos exactos de #mh-data
-    var tags=[].map.call(doc.querySelectorAll('.t-op,.t-et,.tag'),function(x){return x.textContent.trim();});
-    var tm=doc.querySelector('meta[name="mh-thumb"]'), tv=tm?tm.getAttribute('content'):''; var img=(tv&&/^(\.\.\/[\w.-]+\/)?[\w.-]+$/.test(tv))?BASE+o.slug+'/'+tv:''; var hm=o.t.match(/background-image:url\('([^'"()]+\.(?:jpe?g|webp))'\)/i); if(!img&&hm&&!/^og-|^(data|https?):/i.test(hm[1])) img=BASE+o.slug+'/'+hm[1]; /* foto principal de la ficha (sin marca) */
-    if(!img) [].some.call(doc.querySelectorAll('img[src]'),function(i){var s=i.getAttribute('src'); if(/\.(jpe?g|webp)$/i.test(s)&&!/^og-/.test(s)&&!/^(data|https?):/.test(s)){img=BASE+o.slug+'/'+s;return true;}return false;});
-    if(!img) img=meta('og:image');
-    var name=parts[0]||'Propiedad', url=BASE+o.slug+'/';
-    var alq=(J&&J.op==='alquiler')||tags.some(function(x){return /alquiler/i.test(x);});
-    var waInfo='https://wa.me/50660401917?text='+encodeURIComponent('Hola, vi el rótulo de la propiedad «'+name+'» y quiero más información.');
-    var wa='https://wa.me/50660401917?text='+encodeURIComponent('Hola, vi el rótulo de la propiedad «'+name+'» y quiero agendar una visita.');
-    // Tarjeta con el mismo diseño de la página web; las características salen de #mh-data (ícono y número)
-    var ic=function(d,w){ return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }, m2=function(x){ return x>=10000?String(Math.round(x/1000)/10).replace('.',',')+' ha':String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' m²'; }, sp='';
-    var it=function(d,v,t){ sp+='<span aria-label="'+esc(t+' '+v)+'">'+ic(d,17)+esc(v)+'</span>'; };
-    if(J){ if(J.habitaciones>0) it('M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7h5v3',J.habitaciones,'Habitaciones'); if(J.banos>0) it('M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0',J.banos,'Baños'); if(J.parqueos>0) it('M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M8 13h.01M16 13h.01',J.parqueos,'Parqueos'); if(J.construccion>0) it('M3 21h18M5 21V8l7-5 7 5v13M9 12h6M9 16h6',m2(J.construccion),'Construcción'); if(J.lote>0) it('M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 18v-5M12 13a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4z',m2(J.lote),'Lote');
-      tags=[(J.tipo?J.tipo+' en ':'En ')+(J.op==='alquiler'?'alquiler':'venta')].concat(J.etiqueta?[J.etiqueta]:[]); }
-    else if(dp.length>1) sp='<span>'+esc(dp.slice(1).join(' · '))+'</span>';
-    document.getElementById('prop-card').innerHTML='<div class="prop"><div class="ph">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'<div class="tg">'+tags.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>'
-      +'<div class="bd"><p class="pr">'+esc(dp[0]||'')+'</p><h2>'+esc(name)+'</h2>'+(parts.length>1?'<p class="lc">'+ic('M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z',17)+esc(parts.slice(1).join(' · '))+'</p>':'')+(sp?'<div class="sp">'+sp+'</div>':'')+'</div></div><div class="ac">'
-      +(alq?'<div class="bt"><a class="b1" href="'+esc(url)+'#visita">Solicitar visita</a><a class="b2" href="'+esc(url)+'">Ver ficha</a></div>'
-        +'<p class="nt">Para solicitar visita se completa un perfil corto (1 minuto).</p>'
-        +'<div class="bt"><a class="b2" href="'+esc(waInfo)+'">Solo información por WhatsApp</a></div>'
-        :'<div class="bt"><a class="b1" href="'+esc(wa)+'">Agendar visita</a><a class="b2" href="'+esc(url)+'">Ver ficha</a></div>')+'</div></div>';
-    document.documentElement.classList.add('rot');
-    document.getElementById('prop').hidden=false;
-  }).catch(function(){});
+    // decisión de Mario (24 dic 2026): el rótulo abre la ficha de una vez, sin tarjeta intermedia
+    var n=parseInt(r,10); listo=true;
+    location.replace(BASE+o.slug+'/?utm_source=rotulo&utm_medium=qr&utm_campaign=R-'+(n<10?'0':'')+n);
+  }).then(fin,fin);
 })();
 </script>
 </body>
