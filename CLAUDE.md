@@ -17,3 +17,4 @@ Página pública de enlaces de MH Finance Costa Rica en https://mhfinancecr.gith
 - El monograma va **siempre con FINANCE**. Única excepción: `favicon.svg` (pestaña del navegador).
 - Las fichas para corredores (`-c`) no llevan marca.
 - Imagen para compartir con el logo nuevo: `og-linktree-4.jpg` (30 dic 2026). Las anteriores se dejan.
+- **Desde el 31 dic 2026 la página de enlaces es https://www.mhfinancecr.com/enlaces/** (repo mh-fichas, `enlaces/index.html`, copia de esta sin la parte de rótulos). Esta dirección sin `?r=` lleva allá; con `?r=NÚMERO` sigue abriendo la ficha del rótulo, y si está libre muestra los enlaces aquí mismo. Si cambia un enlace o el diseño, cambiarlo en las dos.

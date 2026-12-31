@@ -77,7 +77,9 @@ footer a{font-weight:700;color:#fff}
 // La lista que dice en qué propiedad está cada rótulo es mh-fichas/rotulos.json.
 (function(){
   var r=(new URLSearchParams(location.search).get('r')||'').replace(/\D/g,'');
-  if(!r) return;
+  // sin número de rótulo: la página de enlaces vive en el dominio propio (31 dic 2026)
+  // (si viene de allá es una copia vieja guardada en el teléfono: se queda aquí para no dar vueltas)
+  if(!r){ if(!/^https:\/\/www\.mhfinancecr\.com/.test(document.referrer)) location.replace('https://www.mhfinancecr.com/enlaces/'); return; }
   // vino por el QR de un rótulo: el mensaje menciona el rótulo
   var cw=document.getElementById('cta-wa'); if(cw) cw.href='https://wa.me/50660401917?text='+encodeURIComponent('Hola, vi el rótulo de MH Finance y quiero más información.');
   var BASE='https://www.mhfinancecr.com/'; // catálogo y fichas en el dominio propio (antes mhfinancecr.github.io/mh-fichas/, que redirige solo)
